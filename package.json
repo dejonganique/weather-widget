@@ -8,10 +8,10 @@
   },
   "scripts": {
     "dev": "concurrently \"vite\" \"tsx watch server/index.ts\"",
-    "build": "tsc -b && vite build && tsc -p tsconfig.server.json",
+    "build": "tsc -b && vite build && tsc -p tsconfig.server.build.json",
     "start": "NODE_ENV=production node dist-server/server/index.js",
     "lint": "eslint .",
-    "typecheck": "tsc -b && tsc -p tsconfig.server.json --noEmit",
+    "typecheck": "tsc -b",
     "preview": "vite preview",
     "test": "vitest run"
   },
@@ -29,6 +29,7 @@
     "@vitejs/plugin-react": "^6.3.1",
     "concurrently": "^10.1.0",
     "eslint": "^10.17.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.8",
     "globals": "^17.15.0",

@@ -8,7 +8,7 @@ const FAKE_KEY = 'test-key-that-must-not-leak'
 type Page = { data: { dt: number }[] }
 
 function readFixture(name: string): Page {
-  return JSON.parse(readFileSync(new URL(`./__fixtures__/${name}`, import.meta.url), 'utf8'))
+  return JSON.parse(readFileSync(new URL(`./__fixtures__/${name}`, import.meta.url), 'utf8')) as Page
 }
 
 const current = readFixture('current.json')
@@ -23,21 +23,27 @@ function pageFrom(page: Page, start: string | null, step: number): Page {
 
 const fetchMock = vi.fn<typeof fetch>()
 
+type FetchInput = Parameters<typeof fetch>[0]
+
+function toUrl(input: FetchInput): URL {
+  return new URL(input instanceof Request ? input.url : input)
+}
+
 function requestedUrls(): URL[] {
-  return fetchMock.mock.calls.map(([input]) => new URL(String(input)))
+  return fetchMock.mock.calls.map(([input]) => toUrl(input))
 }
 
 beforeEach(() => {
   vi.stubEnv('OWM_API_KEY', FAKE_KEY)
   vi.stubGlobal('fetch', fetchMock)
   fetchMock.mockReset()
-  fetchMock.mockImplementation(async (input) => {
-    const { pathname, searchParams } = new URL(String(input))
+  fetchMock.mockImplementation((input) => {
+    const { pathname, searchParams } = toUrl(input)
     const start = searchParams.get('start')
-    if (pathname.endsWith('/current')) return Response.json(current)
-    if (pathname.endsWith('/timeline/1h')) return Response.json(pageFrom(hourly, start, 3600))
-    if (pathname.endsWith('/timeline/1day')) return Response.json(pageFrom(daily, start, 86400))
-    return new Response(null, { status: 404 })
+    if (pathname.endsWith('/current')) return Promise.resolve(Response.json(current))
+    if (pathname.endsWith('/timeline/1h')) return Promise.resolve(Response.json(pageFrom(hourly, start, 3600)))
+    if (pathname.endsWith('/timeline/1day')) return Promise.resolve(Response.json(pageFrom(daily, start, 86400)))
+    return Promise.resolve(new Response(null, { status: 404 }))
   })
 })
 
@@ -86,7 +92,7 @@ describe('fetchForecast', () => {
     const respond = fetchMock.getMockImplementation()!
     fetchMock.mockImplementation(async (input, init) => {
       const response = await respond(input, init)
-      if (!String(input).includes('/timeline/')) return response
+      if (!toUrl(input).pathname.includes('/timeline/')) return response
       const page = (await response.json()) as { data: { pop?: number }[] }
       delete page.data[0].pop
       return Response.json(page)
@@ -127,7 +133,7 @@ describe('fetchForecast', () => {
     const respond = fetchMock.getMockImplementation()!
     // Ignore the start parameter for the hourly timeline: every page is the first page
     fetchMock.mockImplementation(async (input, init) =>
-      String(input).includes('/timeline/1h') ? Response.json(hourly) : respond(input, init),
+      toUrl(input).pathname.includes('/timeline/1h') ? Response.json(hourly) : respond(input, init),
     )
 
     await expect(fetchForecast(52.0567, 5.111)).rejects.toMatchObject({
@@ -139,21 +145,17 @@ describe('fetchForecast', () => {
   })
 
   test.each([
-    ['UPSTREAM_AUTH', async () => new Response(null, { status: 401 })],
-    ['RATE_LIMITED', async () => new Response(null, { status: 429 })],
-    ['UPSTREAM_ERROR', async () => new Response(null, { status: 500 })],
-    ['UPSTREAM_ERROR', async () => Response.json({ data: [] })],
+    ['UPSTREAM_AUTH', () => Promise.resolve(new Response(null, { status: 401 }))],
+    ['RATE_LIMITED', () => Promise.resolve(new Response(null, { status: 429 }))],
+    ['UPSTREAM_ERROR', () => Promise.resolve(new Response(null, { status: 500 }))],
+    ['UPSTREAM_ERROR', () => Promise.resolve(Response.json({ data: [] }))],
     [
       'UPSTREAM_ERROR',
-      async (input: unknown) => {
-        throw new TypeError(`fetch failed: ${input}`)
-      },
+      (input: FetchInput) => Promise.reject(new TypeError(`fetch failed: ${toUrl(input).href}`)),
     ],
     [
       'UPSTREAM_TIMEOUT',
-      async (input: unknown) => {
-        throw new DOMException(`Timed out: ${input}`, 'TimeoutError')
-      },
+      (input: FetchInput) => Promise.reject(new DOMException(`Timed out: ${toUrl(input).href}`, 'TimeoutError')),
     ],
   ])('throws %s without leaking the key or URL (case %#)', async (code, respond) => {
     fetchMock.mockImplementation(respond)
