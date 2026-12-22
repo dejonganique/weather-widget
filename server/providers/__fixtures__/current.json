@@ -1,0 +1,32 @@
+{
+  "lat": 52.0576,
+  "lon": 5.111,
+  "timezone": "Europe/Amsterdam",
+  "timezone_offset": 3600,
+  "data": [
+    {
+      "dt": 1797973578,
+      "sunrise": 1797925568,
+      "sunset": 1797953392,
+      "temp": 7.58,
+      "feels_like": 7.58,
+      "pressure": 1014,
+      "humidity": 85,
+      "dew_point": 5.22,
+      "uvi": 0,
+      "clouds": 100,
+      "visibility": 10000,
+      "wind_speed": 0.5,
+      "wind_deg": 211,
+      "wind_gust": 0.98,
+      "weather": [
+        {
+          "id": 804,
+          "main": "Clouds",
+          "description": "bewolkt",
+          "icon": "04n"
+        }
+      ]
+    }
+  ]
+}

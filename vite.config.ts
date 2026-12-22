@@ -1,5 +1,5 @@
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { configDefaults, defineConfig } from 'vitest/config'
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -8,5 +8,9 @@ export default defineConfig({
     proxy: {
       '/api': 'http://localhost:8787',
     },
+  },
+  test: {
+    // The server build also compiles the test files; only run the sources
+    exclude: [...configDefaults.exclude, 'dist-server/**'],
   },
 })

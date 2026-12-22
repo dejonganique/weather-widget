@@ -1,0 +1,393 @@
+{
+  "lat": 52.0576,
+  "lon": 5.111,
+  "timezone": "Europe/Amsterdam",
+  "timezone_offset": 3600,
+  "data": [
+    {
+      "dt": 1797897600,
+      "sunrise": 1797925568,
+      "sunset": 1797953392,
+      "moonrise": 1797945780,
+      "moonset": 1797920280,
+      "moon_phase": 0.44,
+      "temp": {
+        "day": 6.8,
+        "min": 6.31,
+        "max": 7,
+        "night": 6.79,
+        "eve": 6.96,
+        "morn": 6.31
+      },
+      "feels_like": {
+        "day": 6.8,
+        "night": 6.79,
+        "eve": 6.96,
+        "morn": 6.31
+      },
+      "pressure": 1005.74,
+      "humidity": 87,
+      "dew_point": 4.83,
+      "wind_speed": 4.53,
+      "wind_deg": 170,
+      "weather": [
+        {
+          "id": 804,
+          "main": "Clouds",
+          "description": "bewolkt",
+          "icon": "04d"
+        }
+      ],
+      "clouds": 100,
+      "pop": 0.28,
+      "uvi": 0.07
+    },
+    {
+      "dt": 1797984000,
+      "sunrise": 1798011994,
+      "sunset": 1798039824,
+      "moonrise": 1798035720,
+      "moonset": 1798011480,
+      "moon_phase": 0.48,
+      "temp": {
+        "day": 7.08,
+        "min": 6.04,
+        "max": 8.92,
+        "night": 6.96,
+        "eve": 7.88,
+        "morn": 6.56
+      },
+      "feels_like": {
+        "day": 7.08,
+        "night": 6.96,
+        "eve": 7.88,
+        "morn": 6.56
+      },
+      "pressure": 1018.97,
+      "humidity": 84,
+      "dew_point": 4.68,
+      "wind_speed": 7.25,
+      "wind_deg": 235,
+      "weather": [
+        {
+          "id": 804,
+          "main": "Clouds",
+          "description": "bewolkt",
+          "icon": "04d"
+        }
+      ],
+      "clouds": 99,
+      "pop": 0.11,
+      "uvi": 0.17
+    },
+    {
+      "dt": 1798070400,
+      "sunrise": 1798098417,
+      "sunset": 1798126258,
+      "moonrise": 1798126860,
+      "moonset": 1798101540,
+      "moon_phase": 0.5,
+      "temp": {
+        "day": 11.36,
+        "min": 9.55,
+        "max": 11.47,
+        "night": 9.64,
+        "eve": 11.27,
+        "morn": 9.83
+      },
+      "feels_like": {
+        "day": 11.36,
+        "night": 9.64,
+        "eve": 11.27,
+        "morn": 9.83
+      },
+      "pressure": 1020.05,
+      "humidity": 73,
+      "dew_point": 6.81,
+      "wind_speed": 7.61,
+      "wind_deg": 242,
+      "weather": [
+        {
+          "id": 500,
+          "main": "Rain",
+          "description": "lichte regen",
+          "icon": "10d"
+        }
+      ],
+      "clouds": 100,
+      "pop": 0.58,
+      "rain": 0.68,
+      "uvi": 0.43
+    },
+    {
+      "dt": 1798156800,
+      "sunrise": 1798184837,
+      "sunset": 1798212696,
+      "moonrise": 1798218780,
+      "moonset": 1798190460,
+      "moon_phase": 0.55,
+      "temp": {
+        "day": 12.18,
+        "min": 10.66,
+        "max": 12.72,
+        "night": 11.51,
+        "eve": 11.59,
+        "morn": 11.79
+      },
+      "feels_like": {
+        "day": 12.18,
+        "night": 11.51,
+        "eve": 11.59,
+        "morn": 11.79
+      },
+      "pressure": 1026.17,
+      "humidity": 86,
+      "dew_point": 10.04,
+      "wind_speed": 5.94,
+      "wind_deg": 259,
+      "weather": [
+        {
+          "id": 804,
+          "main": "Clouds",
+          "description": "bewolkt",
+          "icon": "04d"
+        }
+      ],
+      "clouds": 100,
+      "pop": 0.56,
+      "uvi": 0.4
+    },
+    {
+      "dt": 1798243200,
+      "sunrise": 1798271253,
+      "sunset": 1798299138,
+      "moonrise": 1798310880,
+      "moonset": 1798278540,
+      "moon_phase": 0.59,
+      "temp": {
+        "day": 10.05,
+        "min": 8.05,
+        "max": 11.69,
+        "night": 11.02,
+        "eve": 10.14,
+        "morn": 11.42
+      },
+      "feels_like": {
+        "day": 10.05,
+        "night": 11.02,
+        "eve": 10.14,
+        "morn": 11.42
+      },
+      "pressure": 1023.9,
+      "humidity": 81,
+      "dew_point": 6.99,
+      "wind_speed": 7.24,
+      "wind_deg": 228,
+      "weather": [
+        {
+          "id": 500,
+          "main": "Rain",
+          "description": "lichte regen",
+          "icon": "10d"
+        }
+      ],
+      "clouds": 96,
+      "pop": 0.61,
+      "rain": 0.4,
+      "uvi": 0.42
+    },
+    {
+      "dt": 1798329600,
+      "sunrise": 1798357666,
+      "sunset": 1798385582,
+      "moonrise": 1798402740,
+      "moonset": 1798366140,
+      "moon_phase": 0.63,
+      "temp": {
+        "day": 7.5,
+        "min": 4.42,
+        "max": 8.34,
+        "night": 8.34,
+        "eve": 5.45,
+        "morn": 6.14
+      },
+      "feels_like": {
+        "day": 7.5,
+        "night": 8.34,
+        "eve": 5.45,
+        "morn": 6.14
+      },
+      "pressure": 1022.09,
+      "humidity": 75,
+      "dew_point": 3.38,
+      "wind_speed": 6.48,
+      "wind_deg": 262,
+      "weather": [
+        {
+          "id": 501,
+          "main": "Rain",
+          "description": "matige regen",
+          "icon": "10d"
+        }
+      ],
+      "clouds": 84,
+      "pop": 1,
+      "rain": 4.72,
+      "uvi": 0.44
+    },
+    {
+      "dt": 1798416000,
+      "sunrise": 1798444075,
+      "sunset": 1798472030,
+      "moonrise": 1798494240,
+      "moonset": 1798453440,
+      "moon_phase": 0.67,
+      "temp": {
+        "day": 8.35,
+        "min": 4.2,
+        "max": 8.89,
+        "night": 4.31,
+        "eve": 8.46,
+        "morn": 6.34
+      },
+      "feels_like": {
+        "day": 8.35,
+        "night": 4.31,
+        "eve": 8.46,
+        "morn": 6.34
+      },
+      "pressure": 1023.07,
+      "humidity": 85,
+      "dew_point": 6.07,
+      "wind_speed": 6.17,
+      "wind_deg": 263,
+      "weather": [
+        {
+          "id": 500,
+          "main": "Rain",
+          "description": "lichte regen",
+          "icon": "10d"
+        }
+      ],
+      "clouds": 100,
+      "pop": 0.2,
+      "rain": 0.19
+    },
+    {
+      "dt": 1798502400,
+      "sunrise": 1798530481,
+      "sunset": 1798558481,
+      "moonrise": 0,
+      "moonset": 1798540620,
+      "moon_phase": 0.7,
+      "temp": {
+        "day": 7.13,
+        "min": 4.44,
+        "max": 8.99,
+        "night": 5.67,
+        "eve": 8.33,
+        "morn": 4.57
+      },
+      "feels_like": {
+        "day": 7.13,
+        "night": 5.67,
+        "eve": 8.33,
+        "morn": 4.57
+      },
+      "pressure": 1020.37,
+      "humidity": 77,
+      "dew_point": 3.43,
+      "wind_speed": 7.79,
+      "wind_deg": 239,
+      "weather": [
+        {
+          "id": 500,
+          "main": "Rain",
+          "description": "lichte regen",
+          "icon": "10d"
+        }
+      ],
+      "clouds": 73,
+      "pop": 0.79,
+      "rain": 0.54
+    },
+    {
+      "dt": 1798588800,
+      "sunrise": 1798616884,
+      "sunset": 1798644935,
+      "moonrise": 1798585560,
+      "moonset": 1798627680,
+      "moon_phase": 0.75,
+      "temp": {
+        "day": 5.81,
+        "min": 4,
+        "max": 8.54,
+        "night": 8.54,
+        "eve": 4.81,
+        "morn": 6.31
+      },
+      "feels_like": {
+        "day": 5.81,
+        "night": 8.54,
+        "eve": 4.81,
+        "morn": 6.31
+      },
+      "pressure": 1007.99,
+      "humidity": 76,
+      "dew_point": 2.07,
+      "wind_speed": 7.55,
+      "wind_deg": 240,
+      "weather": [
+        {
+          "id": 502,
+          "main": "Rain",
+          "description": "zware regenval",
+          "icon": "10d"
+        }
+      ],
+      "clouds": 65,
+      "pop": 1,
+      "rain": 24.45
+    },
+    {
+      "dt": 1798675200,
+      "sunrise": 1798703283,
+      "sunset": 1798731392,
+      "moonrise": 1798676700,
+      "moonset": 1798714800,
+      "moon_phase": 0.77,
+      "temp": {
+        "day": 6.24,
+        "min": 3.78,
+        "max": 6.97,
+        "night": 3.89,
+        "eve": 4.87,
+        "morn": 4.45
+      },
+      "feels_like": {
+        "day": 6.24,
+        "night": 3.89,
+        "eve": 4.87,
+        "morn": 4.45
+      },
+      "pressure": 1021.25,
+      "humidity": 73,
+      "dew_point": 1.83,
+      "wind_speed": 5.1,
+      "wind_deg": 212,
+      "weather": [
+        {
+          "id": 501,
+          "main": "Rain",
+          "description": "matige regen",
+          "icon": "10d"
+        }
+      ],
+      "clouds": 16,
+      "pop": 1,
+      "rain": 4.39
+    }
+  ],
+  "prev": "http://api.openweathermap.org/data/4.0/onecall/timeline/1day?cnt=10&lat=52.0576&lon=5.1110&start=1797033600&appid=REDACTED&units=metric&lang=nl",
+  "next": "http://api.openweathermap.org/data/4.0/onecall/timeline/1day?cnt=10&lat=52.0576&lon=5.1110&start=1798761600&appid=REDACTED&units=metric&lang=nl"
+}

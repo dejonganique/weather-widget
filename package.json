@@ -11,7 +11,9 @@
     "build": "tsc -b && vite build && tsc -p tsconfig.server.json",
     "start": "NODE_ENV=production node dist-server/server/index.js",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "typecheck": "tsc -b && tsc -p tsconfig.server.json --noEmit",
+    "preview": "vite preview",
+    "test": "vitest run"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.13",
@@ -33,6 +35,7 @@
     "tsx": "^4.23.16",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.76.0",
-    "vite": "^8.4.5"
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
   }
 }

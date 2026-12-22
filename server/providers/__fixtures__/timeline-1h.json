@@ -1,0 +1,473 @@
+{
+  "lat": 52.0576,
+  "lon": 5.111,
+  "timezone": "Europe/Amsterdam",
+  "timezone_offset": 3600,
+  "data": [
+    {
+      "dt": 1797973200,
+      "temp": 7.58,
+      "feels_like": 7.58,
+      "pressure": 1014,
+      "humidity": 85,
+      "dew_point": 5.22,
+      "uvi": 0,
+      "clouds": 100,
+      "visibility": 10000,
+      "wind_speed": 0.5,
+      "wind_deg": 211,
+      "wind_gust": 0.98,
+      "weather": [
+        {
+          "id": 804,
+          "main": "Clouds",
+          "description": "bewolkt",
+          "icon": "04n"
+        }
+      ],
+      "pop": 0
+    },
+    {
+      "dt": 1797976800,
+      "temp": 7.72,
+      "feels_like": 7.72,
+      "pressure": 1014,
+      "humidity": 87,
+      "dew_point": 5.7,
+      "uvi": 0,
+      "clouds": 100,
+      "visibility": 10000,
+      "wind_speed": 0.97,
+      "wind_deg": 226,
+      "wind_gust": 1.76,
+      "weather": [
+        {
+          "id": 804,
+          "main": "Clouds",
+          "description": "bewolkt",
+          "icon": "04n"
+        }
+      ],
+      "pop": 0
+    },
+    {
+      "dt": 1797980400,
+      "temp": 8.02,
+      "feels_like": 7.26,
+      "pressure": 1014,
+      "humidity": 89,
+      "dew_point": 6.32,
+      "uvi": 0,
+      "clouds": 100,
+      "visibility": 10000,
+      "wind_speed": 1.62,
+      "wind_deg": 251,
+      "wind_gust": 2.94,
+      "weather": [
+        {
+          "id": 804,
+          "main": "Clouds",
+          "description": "bewolkt",
+          "icon": "04n"
+        }
+      ],
+      "pop": 0
+    },
+    {
+      "dt": 1797984000,
+      "temp": 8.48,
+      "feels_like": 7.46,
+      "pressure": 1015,
+      "humidity": 91,
+      "dew_point": 7.1,
+      "uvi": 0,
+      "clouds": 100,
+      "visibility": 10000,
+      "wind_speed": 1.96,
+      "wind_deg": 261,
+      "wind_gust": 3.58,
+      "weather": [
+        {
+          "id": 804,
+          "main": "Clouds",
+          "description": "bewolkt",
+          "icon": "04n"
+        }
+      ],
+      "pop": 0
+    },
+    {
+      "dt": 1797987600,
+      "temp": 8.47,
+      "feels_like": 6.87,
+      "pressure": 1016,
+      "humidity": 93,
+      "dew_point": 7.4,
+      "uvi": 0,
+      "clouds": 100,
+      "visibility": 10000,
+      "wind_speed": 2.7,
+      "wind_deg": 269,
+      "wind_gust": 4.99,
+      "weather": [
+        {
+          "id": 804,
+          "main": "Clouds",
+          "description": "bewolkt",
+          "icon": "04n"
+        }
+      ],
+      "pop": 0
+    },
+    {
+      "dt": 1797991200,
+      "temp": 9.26,
+      "feels_like": 7.21,
+      "pressure": 1017,
+      "humidity": 92,
+      "dew_point": 6.38,
+      "uvi": 0,
+      "clouds": 100,
+      "visibility": 10000,
+      "wind_speed": 3.76,
+      "wind_deg": 274,
+      "wind_gust": 7.17,
+      "weather": [
+        {
+          "id": 804,
+          "main": "Clouds",
+          "description": "bewolkt",
+          "icon": "04n"
+        }
+      ],
+      "pop": 0
+    },
+    {
+      "dt": 1797994800,
+      "temp": 9.51,
+      "feels_like": 7.48,
+      "pressure": 1017,
+      "humidity": 91,
+      "dew_point": 6.1,
+      "uvi": 0,
+      "clouds": 100,
+      "visibility": 10000,
+      "wind_speed": 3.84,
+      "wind_deg": 272,
+      "wind_gust": 7.3,
+      "weather": [
+        {
+          "id": 804,
+          "main": "Clouds",
+          "description": "bewolkt",
+          "icon": "04n"
+        }
+      ],
+      "pop": 0
+    },
+    {
+      "dt": 1797998400,
+      "temp": 8.71,
+      "feels_like": 6.67,
+      "pressure": 1018,
+      "humidity": 94,
+      "dew_point": 5.71,
+      "uvi": 0,
+      "clouds": 100,
+      "visibility": 10000,
+      "wind_speed": 3.51,
+      "wind_deg": 255,
+      "wind_gust": 6.58,
+      "weather": [
+        {
+          "id": 804,
+          "main": "Clouds",
+          "description": "bewolkt",
+          "icon": "04n"
+        }
+      ],
+      "pop": 0
+    },
+    {
+      "dt": 1798002000,
+      "temp": 8.18,
+      "feels_like": 5.96,
+      "pressure": 1018,
+      "humidity": 92,
+      "dew_point": 5.43,
+      "uvi": 0,
+      "clouds": 100,
+      "visibility": 10000,
+      "wind_speed": 3.62,
+      "wind_deg": 242,
+      "wind_gust": 6.86,
+      "weather": [
+        {
+          "id": 804,
+          "main": "Clouds",
+          "description": "bewolkt",
+          "icon": "04n"
+        }
+      ],
+      "pop": 0
+    },
+    {
+      "dt": 1798005600,
+      "temp": 10.82,
+      "feels_like": 10.31,
+      "pressure": 1018,
+      "humidity": 90,
+      "dew_point": 5.15,
+      "uvi": 0,
+      "clouds": 100,
+      "visibility": 10000,
+      "wind_speed": 3.79,
+      "wind_deg": 234,
+      "wind_gust": 7.27,
+      "weather": [
+        {
+          "id": 804,
+          "main": "Clouds",
+          "description": "bewolkt",
+          "icon": "04n"
+        }
+      ],
+      "pop": 0
+    },
+    {
+      "dt": 1798009200,
+      "temp": 10.46,
+      "feels_like": 9.83,
+      "pressure": 1018,
+      "humidity": 87,
+      "dew_point": 4.75,
+      "uvi": 0,
+      "clouds": 100,
+      "visibility": 10000,
+      "wind_speed": 4.07,
+      "wind_deg": 227,
+      "wind_gust": 7.78,
+      "weather": [
+        {
+          "id": 804,
+          "main": "Clouds",
+          "description": "bewolkt",
+          "icon": "04n"
+        }
+      ],
+      "pop": 0
+    },
+    {
+      "dt": 1798012800,
+      "temp": 10.78,
+      "feels_like": 10.16,
+      "pressure": 1019,
+      "humidity": 86,
+      "dew_point": 4.66,
+      "uvi": 0,
+      "clouds": 97,
+      "visibility": 10000,
+      "wind_speed": 4.53,
+      "wind_deg": 220,
+      "wind_gust": 8.84,
+      "weather": [
+        {
+          "id": 804,
+          "main": "Clouds",
+          "description": "bewolkt",
+          "icon": "04d"
+        }
+      ],
+      "pop": 0
+    },
+    {
+      "dt": 1798016400,
+      "temp": 10.59,
+      "feels_like": 9.92,
+      "pressure": 1019,
+      "humidity": 85,
+      "dew_point": 4.5,
+      "uvi": 0.12,
+      "clouds": 100,
+      "visibility": 10000,
+      "wind_speed": 4.9,
+      "wind_deg": 219,
+      "wind_gust": 9.59,
+      "weather": [
+        {
+          "id": 804,
+          "main": "Clouds",
+          "description": "bewolkt",
+          "icon": "04d"
+        }
+      ],
+      "pop": 0
+    },
+    {
+      "dt": 1798020000,
+      "temp": 10.56,
+      "feels_like": 9.81,
+      "pressure": 1019,
+      "humidity": 82,
+      "dew_point": 4.29,
+      "uvi": 0.08,
+      "clouds": 100,
+      "visibility": 7922,
+      "wind_speed": 4.99,
+      "wind_deg": 220,
+      "wind_gust": 9.75,
+      "weather": [
+        {
+          "id": 804,
+          "main": "Clouds",
+          "description": "bewolkt",
+          "icon": "04d"
+        }
+      ],
+      "pop": 0.73
+    },
+    {
+      "dt": 1798023600,
+      "temp": 10.29,
+      "feels_like": 9.59,
+      "pressure": 1019,
+      "humidity": 85,
+      "dew_point": 4.83,
+      "uvi": 0.06,
+      "clouds": 100,
+      "visibility": 10000,
+      "wind_speed": 5.39,
+      "wind_deg": 223,
+      "wind_gust": 10.41,
+      "weather": [
+        {
+          "id": 500,
+          "main": "Rain",
+          "description": "lichte regen",
+          "icon": "10d"
+        }
+      ],
+      "pop": 0.32,
+      "rain": {
+        "1h": 0.11
+      }
+    },
+    {
+      "dt": 1798027200,
+      "temp": 11.08,
+      "feels_like": 10.46,
+      "pressure": 1019,
+      "humidity": 85,
+      "dew_point": 5.94,
+      "uvi": 0.17,
+      "clouds": 95,
+      "visibility": 10000,
+      "wind_speed": 5.2,
+      "wind_deg": 229,
+      "wind_gust": 10.19,
+      "weather": [
+        {
+          "id": 804,
+          "main": "Clouds",
+          "description": "bewolkt",
+          "icon": "04d"
+        }
+      ],
+      "pop": 0.13
+    },
+    {
+      "dt": 1798030800,
+      "temp": 11.13,
+      "feels_like": 10.54,
+      "pressure": 1018,
+      "humidity": 86,
+      "dew_point": 6.68,
+      "uvi": 0.13,
+      "clouds": 100,
+      "visibility": 10000,
+      "wind_speed": 4.82,
+      "wind_deg": 227,
+      "wind_gust": 9.44,
+      "weather": [
+        {
+          "id": 804,
+          "main": "Clouds",
+          "description": "bewolkt",
+          "icon": "04d"
+        }
+      ],
+      "pop": 0
+    },
+    {
+      "dt": 1798034400,
+      "temp": 12.3,
+      "feels_like": 11.86,
+      "pressure": 1018,
+      "humidity": 87,
+      "dew_point": 7.19,
+      "uvi": 0.15,
+      "clouds": 96,
+      "visibility": 10000,
+      "wind_speed": 4.86,
+      "wind_deg": 235,
+      "wind_gust": 9.39,
+      "weather": [
+        {
+          "id": 804,
+          "main": "Clouds",
+          "description": "bewolkt",
+          "icon": "04d"
+        }
+      ],
+      "pop": 0
+    },
+    {
+      "dt": 1798038000,
+      "temp": 12.55,
+      "feels_like": 12.16,
+      "pressure": 1018,
+      "humidity": 88,
+      "dew_point": 7.44,
+      "uvi": 0,
+      "clouds": 94,
+      "visibility": 10000,
+      "wind_speed": 4.47,
+      "wind_deg": 232,
+      "wind_gust": 8.59,
+      "weather": [
+        {
+          "id": 804,
+          "main": "Clouds",
+          "description": "bewolkt",
+          "icon": "04d"
+        }
+      ],
+      "pop": 0
+    },
+    {
+      "dt": 1798041600,
+      "temp": 12.6,
+      "feels_like": 12.29,
+      "pressure": 1018,
+      "humidity": 91,
+      "dew_point": 7.15,
+      "uvi": 0,
+      "clouds": 73,
+      "visibility": 10000,
+      "wind_speed": 4.8,
+      "wind_deg": 232,
+      "wind_gust": 9.18,
+      "weather": [
+        {
+          "id": 803,
+          "main": "Clouds",
+          "description": "half bewolkt",
+          "icon": "04n"
+        }
+      ],
+      "pop": 0
+    }
+  ],
+  "prev": "http://api.openweathermap.org/data/4.0/onecall/timeline/1h?cnt=20&lat=52.0576&lon=5.1110&start=1797901200&appid=REDACTED&units=metric&lang=nl",
+  "next": "http://api.openweathermap.org/data/4.0/onecall/timeline/1h?cnt=20&lat=52.0576&lon=5.1110&start=1798045200&appid=REDACTED&units=metric&lang=nl"
+}
