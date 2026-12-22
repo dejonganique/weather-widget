@@ -1,2 +1,4 @@
 allowBuilds:
+  # Optional file watcher of the Sass CLI; Vite doesn't need it
+  '@parcel/watcher': false
   esbuild: true

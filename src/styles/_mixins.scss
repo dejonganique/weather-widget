@@ -1,0 +1,41 @@
+// Shared mixins. This file outputs no CSS, so every component can safely `@use` it.
+@use 'sass:map';
+
+// Widths of the widget itself, not of the screen (in rem, so they scale with the user's text size)
+$breakpoints: (
+  sm: 30rem,
+  md: 48rem,
+);
+
+/// From this widget width and wider: `@include cq(sm) { … }`
+/// Works for elements inside the widget, not for the widget root itself.
+@mixin cq($name) {
+  @container weather-widget (min-width: #{map.get($breakpoints, $name)}) {
+    @content;
+  }
+}
+
+/// Typography for headings, labels and buttons (Ubuntu Sans)
+@mixin heading-font($weight: 800) {
+  font-family: var(--font-heading);
+  font-weight: $weight;
+}
+
+/// Uppercase with extra letter spacing (buttons, tabs)
+@mixin caps($spacing: 0.06em) {
+  text-transform: uppercase;
+  letter-spacing: $spacing;
+}
+
+/// Focus ring (WCAG 2.4.7 / 2.4.11)
+@mixin focus-ring($color: var(--c-link)) {
+  outline: 3px solid $color;
+  outline-offset: 3px;
+}
+
+/// Fixes for Windows High Contrast, where the system replaces our colours
+@mixin forced-colors {
+  @media (forced-colors: active) {
+    @content;
+  }
+}

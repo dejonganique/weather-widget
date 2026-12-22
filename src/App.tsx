@@ -1,7 +1,11 @@
-import './App.css'
-
 function App() {
-  return <h1>Weerwidget</h1>
+  return (
+    <main>
+      <section className="weather-widget">
+        <h2>Weerwidget</h2>
+      </section>
+    </main>
+  )
 }
 
 export default App

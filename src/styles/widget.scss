@@ -1,0 +1,61 @@
+// Global styles of the widget: tokens and base text styles, all scoped to `.weather-widget`.
+// Import this before any component styles: `.weather-widget :where(…)` has the same
+// specificity as a single component class, so the component has to come later to win.
+@use 'tokens';
+@use 'mixins' as *;
+
+.weather-widget {
+  container: weather-widget / inline-size;
+  background: var(--c-surface);
+  color: var(--c-text);
+  font-family: var(--font-body);
+  font-size: var(--fs-md);
+  line-height: 1.65;
+  overflow-wrap: break-word; // long Dutch compound words at 320px / 400% zoom (WCAG 1.4.10)
+  -webkit-text-size-adjust: 100%;
+
+  &,
+  &::before,
+  &::after,
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  :where(h2, h3) {
+    @include heading-font;
+    margin: 0;
+    line-height: 1.15;
+    hyphens: auto;
+  }
+
+  :where(p) {
+    margin: 0;
+  }
+
+  :where(a) {
+    color: var(--c-link);
+    text-underline-offset: 0.2em;
+  }
+
+  :where(a:hover) {
+    color: var(--c-text);
+  }
+
+  :focus-visible {
+    @include focus-ring;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
