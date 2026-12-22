@@ -82,6 +82,24 @@ describe('fetchForecast', () => {
     })
   })
 
+  test('maps a missing precipitation probability to null, not 0', async () => {
+    const respond = fetchMock.getMockImplementation()!
+    fetchMock.mockImplementation(async (input, init) => {
+      const response = await respond(input, init)
+      if (!String(input).includes('/timeline/')) return response
+      const page = (await response.json()) as { data: { pop?: number }[] }
+      delete page.data[0].pop
+      return Response.json(page)
+    })
+
+    const forecast = await fetchForecast(52.0567, 5.111)
+
+    expect(forecast.hourly[0].precipitationProbability).toBeNull()
+    expect(forecast.hourly[1].precipitationProbability).toBe(0)
+    expect(forecast.daily[0].precipitationProbability).toBeNull()
+    expect(forecast.daily[1].precipitationProbability).toBe(0.11)
+  })
+
   test('paginates to exactly 48 consecutive hours and 14 consecutive days', async () => {
     const forecast = await fetchForecast(52.0567, 5.111)
 

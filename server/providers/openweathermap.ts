@@ -43,12 +43,13 @@ type OwmCurrent = {
   weather: OwmWeather[]
 }
 
-type OwmHour = { dt: number; temp: number; pop: number; weather: OwmWeather[] }
+/** OWM sometimes omits `pop`, the precipitation probability. */
+type OwmHour = { dt: number; temp: number; pop?: number; weather: OwmWeather[] }
 
 type OwmDay = {
   dt: number
   temp: { min: number; max: number }
-  pop: number
+  pop?: number
   weather: OwmWeather[]
 }
 
@@ -170,7 +171,7 @@ function mapHour(item: OwmHour): HourlyForecast {
     condition: mapCondition(weather.id),
     description: weather.description,
     isDay: isDayIcon(weather.icon),
-    precipitationProbability: item.pop,
+    precipitationProbability: item.pop ?? null,
   }
 }
 
@@ -182,7 +183,7 @@ function mapDay(item: OwmDay): DailyForecast {
     temperatureMax: item.temp.max,
     condition: mapCondition(weather.id),
     description: weather.description,
-    precipitationProbability: item.pop,
+    precipitationProbability: item.pop ?? null,
   }
 }
 

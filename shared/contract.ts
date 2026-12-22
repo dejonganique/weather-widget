@@ -43,8 +43,8 @@ export type HourlyForecast = {
   condition: Condition
   description?: string
   isDay: boolean
-  /** 0–1 */
-  precipitationProbability: number
+  /** 0–1; null when the provider gives no value */
+  precipitationProbability: number | null
 }
 
 /** The expected weather summarised over one calendar day. */
@@ -57,8 +57,8 @@ export type DailyForecast = {
   temperatureMax: number
   condition: Condition
   description?: string
-  /** 0–1 */
-  precipitationProbability: number
+  /** 0–1; null when the provider gives no value */
+  precipitationProbability: number | null
 }
 
 /** The complete forecast our API returns to the client. */
