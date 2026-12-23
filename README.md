@@ -8,8 +8,7 @@ An embeddable weather widget with the current weather and a forecast per hour, f
 
 ## Getting started
 
-You need Node 24 (or 22.13+), [pnpm](https://pnpm.io) and an OpenWeatherMap key with access to [One Call API 4.0](https://openweathermap.org/api/one-call-4).
-
+You need Node 24 (or 22.13+), [pnpm](https://pnpm.io) and an OpenWeatherMap key with access to [One Call API 4.0](https://openweathermap.org/api/one-call-4) and the [Geocoding API](https://openweathermap.org/api/geocoding-api).
 ```bash
 pnpm install
 cp .env.sample .env   # then fill in OWM_API_KEY
@@ -119,6 +118,26 @@ All requests to OpenWeatherMap are mocked. GitHub Actions runs everything on eac
 - **Not tested on** Android phones and in Windows High Contrast. Safari and iPhone were tested by hand; Chromium, Firefox and WebKit automatically.
 - **Changing the theme on the demo page** reloads the widget, which resets the location.
 
+## Next step: location search
+
+The widget has no search field yet, on purpose. The assignment asks for a weather widget, not for choosing a place, so I spent the time on accessibility, privacy, tests and a working deployment. The default location and the location button already make the widget usable without it.
+
+Whether search is the right next step depends on where the widget ends up. On a company or venue website the place is usually fixed, and a `location` parameter on the iframe URL, next to `theme`, would be more useful. On a general weather page, search adds real value.
+
+**Approach.** A `/api/geocode?q=` route behind the same server, so the key stays secret. It validates the query (2 to 100 characters), caches the results and maps them to our own type with name, province, country and coordinates, like `/api/forecast` does. The data comes from the [OpenWeatherMap Geocoding API](https://openweathermap.org/api/geocoding-api), at most five results. Search would also make the missing rate limit per visitor more urgent, so I would add both together.
+
+**In the widget.** A search form below the heading. It searches on Enter or the button, not on every keystroke: fewer requests, and no stream of announcements for screen reader users. The results form a list in the page flow, so the iframe simply grows with them.
+
+**Accessibility.**
+
+- A visible label, not just a placeholder, in a form with `role="search"`.
+- Every result is a `<button>` with place, province and country, because names repeat: there is also a Utrecht in South Africa.
+- The number of results, "no results" and errors are announced, just like location changes now.
+- After a choice the list closes, the heading changes and focus moves to it, so keyboard users don't land in an empty list.
+- A simple form rather than an autocomplete combobox. The [WAI-ARIA combobox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/) is harder to get right and behaves differently across screen readers, so it is only worth it if live suggestions turn out to be needed.
+
 ## Credits
 
 Weather data provided by [OpenWeather](https://openweathermap.org/), credited in the widget with the text, link and logo they [require](https://openweathermap.org/faq). The icons come with the [assignment](https://github.com/Ordina-Group/frontend-weather-app-code-test); `Cloud-Rain` and `Cloud-Lightning` were added in the same style. The font is Ubuntu Sans.
+
+**AI.** I used Claude to plan and review the work and Claude Code to write much of the implementation, in small steps that I reviewed before each commit. The architecture, the decisions in this README and the accessibility requirements are mine.
