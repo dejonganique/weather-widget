@@ -19,19 +19,19 @@ export function CurrentWeather({ current }: { current: Forecast['current'] }) {
 
       <dl className="current-weather__details">
         <div>
-          <dt>Voelt als</dt>
-          <dd>{formatTemperature(current.feelsLike)}</dd>
+          <dt className="current-weather__detail-label">Voelt als</dt>
+          <dd className="current-weather__detail-value">{formatTemperature(current.feelsLike)}</dd>
         </div>
         <div>
-          <dt>Wind</dt>
-          <dd>
+          <dt className="current-weather__detail-label">Wind</dt>
+          <dd className="current-weather__detail-value">
             <Icon src={windIcon} className="current-weather__wind-icon" />
             {formatWindSpeed(current.windSpeed)}
           </dd>
         </div>
         <div>
-          <dt>Vochtigheid</dt>
-          <dd>{Math.round(current.humidity)}%</dd>
+          <dt className="current-weather__detail-label">Vochtigheid</dt>
+          <dd className="current-weather__detail-value">{Math.round(current.humidity)}%</dd>
         </div>
       </dl>
     </div>

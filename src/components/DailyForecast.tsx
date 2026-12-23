@@ -52,7 +52,9 @@ function DayItem({ day, today }: { day: Day; today: string }) {
       </span>
       <span className="daily-forecast__temperatures">
         <span className="visually-hidden">Maximaal </span>
-        <strong>{formatTemperature(day.temperatureMax)}</strong>
+        <strong className="daily-forecast__temperature-max">
+          {formatTemperature(day.temperatureMax)}
+        </strong>
         <span aria-hidden="true"> / </span>
         <span className="visually-hidden">, minimaal </span>
         {formatTemperature(day.temperatureMin)}

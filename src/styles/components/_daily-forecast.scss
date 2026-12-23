@@ -57,10 +57,10 @@
     grid-area: temperatures;
     justify-self: end;
     color: var(--c-muted);
+  }
 
-    strong {
-      color: var(--c-text);
-    }
+  &__temperature-max {
+    color: var(--c-text);
   }
 
   &__note {

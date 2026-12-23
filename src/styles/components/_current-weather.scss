@@ -40,19 +40,19 @@
     padding: var(--space-4);
     border-radius: var(--radius-lg);
     background: var(--c-teal-tint);
+  }
 
-    dt {
-      color: var(--c-muted);
-      font-size: var(--fs-xs);
-    }
+  &__detail-label {
+    color: var(--c-muted);
+    font-size: var(--fs-xs);
+  }
 
-    dd {
-      display: flex;
-      align-items: center;
-      gap: var(--space-1);
-      margin: 0;
-      font-weight: 700;
-    }
+  &__detail-value {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    margin: 0;
+    font-weight: 700;
   }
 
   &__wind-icon {
