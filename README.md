@@ -121,4 +121,4 @@ All requests to OpenWeatherMap are mocked. GitHub Actions runs everything on eac
 
 ## Credits
 
-Weather data by [OpenWeather](https://openweathermap.org/). The icons come with the [assignment](https://github.com/Ordina-Group/frontend-weather-app-code-test); `Cloud-Rain` and `Cloud-Lightning` were added in the same style. The font is Ubuntu Sans.
+Weather data provided by [OpenWeather](https://openweathermap.org/), credited in the widget with the text, link and logo they [require](https://openweathermap.org/faq). The icons come with the [assignment](https://github.com/Ordina-Group/frontend-weather-app-code-test); `Cloud-Rain` and `Cloud-Lightning` were added in the same style. The font is Ubuntu Sans.

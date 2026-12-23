@@ -1,5 +1,6 @@
 import { useId, useRef } from 'react'
 import type { Location } from '../../shared/contract.ts'
+import openWeatherLogo from '../assets/openweather-logo.svg'
 import { useForecast } from '../hooks/useForecast.ts'
 import { useGeolocation } from '../hooks/useGeolocation.ts'
 import { useNow } from '../hooks/useNow.ts'
@@ -77,10 +78,23 @@ export function WeatherWidget({ theme = 'system' }: { theme?: Theme }) {
       {!forecast && error && <ErrorMessage code={error.code} onRetry={handleRetry} />}
       {!forecast && !error && <LoadingSkeleton />}
 
+      {/* Required by OpenWeather: this exact text, a link and the logo. See openweathermap.org/faq */}
       <footer className="weather-widget__footer">
-        Weergegevens:{' '}
-        <a href="https://openweathermap.org/" target="_blank" rel="noreferrer">
-          OpenWeather<span className="visually-hidden"> (opent in een nieuw tabblad)</span>
+        <a
+          className="weather-widget__attribution"
+          href="https://openweathermap.org/"
+          target="_blank"
+          rel="noreferrer"
+        >
+          <span lang="en">Weather data provided by OpenWeather</span>
+          <span className="visually-hidden"> (opent in een nieuw tabblad)</span>
+          <img
+            className="weather-widget__attribution-logo"
+            src={openWeatherLogo}
+            alt=""
+            width="84"
+            height="32"
+          />
         </a>
       </footer>
     </section>

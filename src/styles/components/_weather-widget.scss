@@ -22,7 +22,20 @@
   &__footer {
     padding-top: var(--space-3);
     border-top: 1px solid var(--c-line);
-    color: var(--c-muted);
     font-size: var(--fs-xs);
+  }
+
+  &__attribution {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+  }
+
+  &__attribution-logo {
+    box-sizing: content-box;
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius);
+    background: var(--c-logo-bg);
   }
 }

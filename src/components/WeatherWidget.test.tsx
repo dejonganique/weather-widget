@@ -84,6 +84,14 @@ describe('forecast', () => {
     expect(fetchMock.mock.calls.map(([url]) => url)).toEqual([DEFAULT_URL])
   })
 
+  test('credits OpenWeather with the text and link they require', () => {
+    renderWidget()
+
+    const link = screen.getByRole('link', { name: /^Weather data provided by OpenWeather/ })
+    expect(link.getAttribute('href')).toBe('https://openweathermap.org/')
+    expect(link.querySelector('img')).not.toBeNull()
+  })
+
   test('starts the hourly forecast at the current hour', async () => {
     renderWidget()
 
