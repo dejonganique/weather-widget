@@ -2,8 +2,7 @@ import { Fragment } from 'react'
 import type { DailyForecast as Day } from '../../shared/contract.ts'
 import { getConditionDisplay } from '../lib/conditions.ts'
 import { getUpcomingDays } from '../lib/forecast.ts'
-import { formatDayLabel, formatTemperature, toDateKey } from '../lib/format.ts'
-import { PrecipitationProbability } from './PrecipitationProbability.tsx'
+import { formatDayLabel, formatProbability, formatTemperature, toDateKey } from '../lib/format.ts'
 import { Icon } from './ui/Icon.tsx'
 
 /** Forecasts further ahead than this are noticeably less accurate. */
@@ -39,25 +38,29 @@ export function DailyForecast({ forecast, days, timezone, now }: DailyForecastPr
 
 function DayItem({ day, today }: { day: Day; today: string }) {
   const { label, icon } = getConditionDisplay(day)
+  const date = formatDayLabel(day.date, today)
+  const max = formatTemperature(day.temperatureMax)
+  const min = formatTemperature(day.temperatureMin)
+  const precipitation = formatProbability(day.precipitationProbability)
 
   return (
     <li className="daily-forecast__day">
-      <time dateTime={day.date} className="daily-forecast__date">
-        {formatDayLabel(day.date, today)}
+      {/* One sentence for screen readers, instead of a separate stop for every value */}
+      <span className="daily-forecast__spoken">
+        {`${date}: ${label.toLowerCase()}, maximaal ${max}, minimaal ${min}, kans op neerslag: ${precipitation.accessibleText}`}
+      </span>
+      <time aria-hidden="true" dateTime={day.date} className="daily-forecast__date">
+        {date}
       </time>
       <Icon src={icon} className="daily-forecast__icon" />
-      <span className="daily-forecast__condition">{label}</span>
-      <span className="daily-forecast__precipitation">
-        <PrecipitationProbability probability={day.precipitationProbability} />
+      <span aria-hidden="true" className="daily-forecast__condition">
+        {label}
       </span>
-      <span className="daily-forecast__temperatures">
-        <span className="visually-hidden">Maximaal </span>
-        <strong className="daily-forecast__temperature-max">
-          {formatTemperature(day.temperatureMax)}
-        </strong>
-        <span aria-hidden="true"> / </span>
-        <span className="visually-hidden">, minimaal </span>
-        {formatTemperature(day.temperatureMin)}
+      <span aria-hidden="true" className="daily-forecast__precipitation">
+        {precipitation.text} neerslag
+      </span>
+      <span aria-hidden="true" className="daily-forecast__temperatures">
+        <strong className="daily-forecast__temperature-max">{max}</strong> / {min}
       </span>
     </li>
   )

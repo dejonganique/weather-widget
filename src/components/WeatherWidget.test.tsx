@@ -102,8 +102,10 @@ describe('forecast', () => {
 
     const items = screen.getAllByRole('listitem')
     expect(items).toHaveLength(count)
-    expect(items[0].textContent).toContain('Vandaag')
-    expect(items[1].textContent).toContain('Morgen')
+    expect(getSpokenText(items[0])).toBe(
+      'Vandaag: regen, maximaal 6°C, minimaal 1°C, kans op neerslag: 70%',
+    )
+    expect(getSpokenText(items[1])).toMatch(/^Morgen: /)
     expect(screen.queryByText(/minder betrouwbaar/) !== null).toBe(hasNote)
   })
 

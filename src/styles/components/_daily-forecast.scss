@@ -19,7 +19,7 @@
   }
 
   &__day {
-    position: relative; // contains the absolutely positioned screen reader texts
+    position: relative; // contains the spoken text
     display: flex; // very narrow or large text: let the parts wrap freely
     flex-wrap: wrap;
     align-items: center;
@@ -44,6 +44,10 @@
     &:last-child {
       border-bottom: 0;
     }
+  }
+
+  &__spoken {
+    @include spoken-text;
   }
 
   &__date {

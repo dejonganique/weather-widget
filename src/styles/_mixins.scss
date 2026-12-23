@@ -33,3 +33,14 @@ $breakpoints: (
     @content;
   }
 }
+
+/// One sentence for screen readers that replaces the separate visible values of its parent.
+/// Invisible, but as large as the parent: screen readers draw their cursor around it.
+/// The parent needs `position: relative`.
+@mixin spoken-text {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}

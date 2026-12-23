@@ -1,3 +1,5 @@
+@use '../mixins' as *;
+
 .hourly-forecast {
   &__scroll-area {
     display: flex;
@@ -44,13 +46,8 @@
     }
   }
 
-  // Invisible, but as large as the hour: screen readers draw their cursor around it
   &__spoken {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    opacity: 0;
-    pointer-events: none;
+    @include spoken-text;
   }
 
   &__temperature {
