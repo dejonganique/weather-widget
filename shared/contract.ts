@@ -64,7 +64,7 @@ export type DailyForecast = {
 /** The complete forecast our API returns to the client. */
 export type Forecast = {
   location: Location
-    /** IANA time zone of the location, e.g. "Europe/Amsterdam"; used to format times */
+  /** IANA time zone of the location, e.g. "Europe/Amsterdam"; used to format times */
   timezone: string
   current: CurrentWeather
   /** 48 hours */

@@ -2,27 +2,33 @@
 // Scoped to the widget root instead of :root, so the host page is not affected.
 //
 // Naming:
-//  --c-ink        always dark (#222)
 //  --c-text       body text, flips in dark mode
-//  --c-link       accent for text, links, focus rings (≥ 4.5:1 on --c-bg and --c-surface)
-//  --c-btn-bg/-text  primary button colours (≥ 4.5:1 with each other)
+//  --c-link       accent for text, links, focus rings (≥ 4.5:1 on --c-surface)
+
+// Dark values live in one mixin so they can be applied in two ways:
+// by the system setting (default) and by data-theme (the `theme` prop of the widget).
+@mixin dark-tokens {
+  color-scheme: dark;
+  --c-text: #ededed;
+  --c-surface: #1f1f1f;
+  --c-line: #333333;
+  --c-muted: #b5b5b5;
+  --c-field: #8a8a8a;
+  --c-link: #01b1ae;
+  --c-teal-tint: #0f2e2e;
+}
+
 .weather-widget {
   color-scheme: light dark;
 
-  --c-ink: #222222;
-  --c-ink-2: #2c2c2c;
-  --c-muted-on-dark: #c7c7c7;
   --c-teal: #01b1ae;
 
   --c-text: #222222;
-  --c-bg: #f7f7f7;
   --c-surface: #ffffff;
   --c-line: #e3e3e3;
   --c-muted: #4a4a4a;
   --c-field: #767676;
   --c-link: #007674;
-  --c-btn-bg: #007674;
-  --c-btn-text: #ffffff;
   --c-teal-tint: #e6f7f7;
 
   // Ubuntu Sans for everything; the two tokens stay so headings and body can differ again later
@@ -53,15 +59,16 @@
   --target: 44px;
 
   @media (prefers-color-scheme: dark) {
-    --c-text: #ededed;
-    --c-bg: #161616;
-    --c-surface: #1f1f1f;
-    --c-line: #333333;
-    --c-muted: #b5b5b5;
-    --c-field: #8a8a8a;
-    --c-link: #01b1ae;
-    --c-btn-bg: #01b1ae;
-    --c-btn-text: #161616;
-    --c-teal-tint: #0f2e2e;
+    &:not([data-theme='light']) {
+      @include dark-tokens;
+    }
+  }
+
+  &[data-theme='dark'] {
+    @include dark-tokens;
+  }
+
+  &[data-theme='light'] {
+    color-scheme: light;
   }
 }

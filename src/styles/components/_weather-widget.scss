@@ -1,0 +1,28 @@
+.weather-widget {
+  position: relative; // contains the absolutely positioned screen reader texts
+  display: grid;
+  // minmax(0, …) lets the hourly forecast scroll instead of stretching the widget
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  max-width: 46rem;
+  margin-inline: auto;
+  padding: var(--space-5);
+  border: 1px solid var(--c-line);
+  border-top: 4px solid var(--c-teal);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-1);
+
+  &__location-error {
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-lg);
+    background: var(--c-teal-tint);
+    font-size: var(--fs-sm);
+  }
+
+  &__footer {
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--c-line);
+    color: var(--c-muted);
+    font-size: var(--fs-xs);
+  }
+}

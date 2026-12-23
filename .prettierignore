@@ -1,0 +1,5 @@
+dist
+dist-server
+pnpm-lock.yaml
+# Recorded API responses
+server/providers/__fixtures__

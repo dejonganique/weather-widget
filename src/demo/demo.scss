@@ -1,0 +1,60 @@
+// Styles of the example website. Deliberately separate from the widget's tokens and styles.
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: #222222;
+  font:
+    1.0625rem/1.6 system-ui,
+    sans-serif;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.75rem 1rem;
+  background: #222222;
+  color: #ffffff;
+
+  select {
+    min-height: 2.75rem;
+    margin-left: 0.25rem;
+    font: inherit;
+  }
+
+  :focus-visible {
+    outline: 3px solid #01b1ae;
+    outline-offset: 3px;
+  }
+}
+
+.site-name {
+  margin: 0;
+  font-weight: 700;
+}
+
+main {
+  max-width: 48rem;
+  margin-inline: auto;
+  padding: 2rem 1rem;
+}
+
+h1 {
+  margin: 0;
+  line-height: 1.2;
+}
+
+iframe {
+  display: block;
+  // The widget page has 0.5rem of space around the widget; line the widget up with the text
+  width: calc(100% + 1rem);
+  height: 40rem; // until the widget reports its real height
+  margin-inline: -0.5rem;
+  border: 0;
+}

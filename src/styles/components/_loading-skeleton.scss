@@ -1,0 +1,31 @@
+.loading-skeleton {
+  display: grid;
+  gap: var(--space-5);
+
+  // Roughly the size of the real content, so the layout hardly shifts after loading
+  &__current,
+  &__tabs,
+  &__forecast {
+    border-radius: var(--radius-lg);
+    background: var(--c-line);
+    animation: loading-skeleton-pulse 1.5s ease-in-out infinite alternate;
+  }
+
+  &__current {
+    height: 5.5rem;
+  }
+
+  &__tabs {
+    height: var(--target);
+  }
+
+  &__forecast {
+    height: 14rem;
+  }
+}
+
+@keyframes loading-skeleton-pulse {
+  to {
+    opacity: 0.5;
+  }
+}

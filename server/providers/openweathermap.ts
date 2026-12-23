@@ -16,10 +16,7 @@ const DAILY_COUNT = 14
 const MAX_PAGES = 5
 
 export type ProviderErrorCode =
-  | 'UPSTREAM_AUTH'
-  | 'RATE_LIMITED'
-  | 'UPSTREAM_TIMEOUT'
-  | 'UPSTREAM_ERROR'
+  'UPSTREAM_AUTH' | 'RATE_LIMITED' | 'UPSTREAM_TIMEOUT' | 'UPSTREAM_ERROR'
 
 /** Never put the key, the request URL or the original error in here: this may be logged. */
 export class ProviderError extends Error {
@@ -88,7 +85,10 @@ async function fetchTimeline<T extends { dt: number }>(
     const start = lastDt === undefined ? undefined : lastDt + stepSeconds
     const { data } = await fetchPage<T>(path, lat, lon, start)
     if (lastDt !== undefined && data[0].dt <= lastDt) {
-      throw new ProviderError('UPSTREAM_ERROR', 'OpenWeatherMap returned a page that does not advance')
+      throw new ProviderError(
+        'UPSTREAM_ERROR',
+        'OpenWeatherMap returned a page that does not advance',
+      )
     }
 
     items.push(...data)

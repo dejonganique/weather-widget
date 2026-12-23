@@ -6,10 +6,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Weerwidget met de verwachting per uur en per dag." />
     <meta name="theme-color" content="#222222" />
-    <title>Weer | Designique</title>
+    <title>Weeroverzicht: per uur, 3 dagen en 14 dagen</title>
+    <link rel="stylesheet" href="/src/demo/demo.scss" />
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <header class="site-header">
+      <p class="site-name">Weeroverzicht</p>
+      <label>
+        Thema widget
+        <select id="theme">
+          <option value="light">Licht</option>
+          <option value="dark">Donker</option>
+          <option value="system">Systeem</option>
+        </select>
+      </label>
+    </header>
+    <main>
+      <h1>Plannen maken?</h1>
+      <p>Bekijk het weer voor de komende uren, 3 dagen of 14 dagen.</p>
+      <iframe
+        id="weather-widget"
+        title="Weerwidget"
+        src="/widget.html?theme=light"
+        allow="geolocation"
+      ></iframe>
+    </main>
+    <script type="module" src="/src/demo/main.ts"></script>
   </body>
 </html>

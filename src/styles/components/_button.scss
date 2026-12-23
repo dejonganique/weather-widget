@@ -1,0 +1,20 @@
+@use '../mixins' as *;
+
+// Outlined, like the portfolio's ghost button
+.button {
+  @include heading-font;
+  min-height: var(--target);
+  padding: var(--space-2) var(--space-4);
+  border: 2px solid var(--c-text);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--c-text);
+  font-size: var(--fs-sm);
+  line-height: 1.2;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--c-text);
+    color: var(--c-surface);
+  }
+}

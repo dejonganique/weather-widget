@@ -1,0 +1,43 @@
+@use '../mixins' as *;
+
+.tabs {
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  &__tab {
+    @include heading-font(700);
+    flex: 1 0 4.5rem;
+    min-height: var(--target);
+    padding: var(--space-3) var(--space-1);
+    border: 0;
+    border-bottom: 4px solid transparent;
+    background: none;
+    color: var(--c-muted);
+    font-size: var(--fs-sm);
+    line-height: 1.2;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--c-text);
+    }
+
+    &[aria-selected='true'] {
+      border-bottom-color: var(--c-link);
+      color: var(--c-text);
+    }
+
+    // Forced colours also show a transparent border, so only the selected tab may keep it
+    @include forced-colors {
+      &[aria-selected='false'] {
+        border-bottom-color: Canvas;
+      }
+    }
+  }
+
+  &__panel {
+    padding-top: var(--space-5);
+  }
+}

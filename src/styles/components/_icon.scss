@@ -1,0 +1,17 @@
+@use '../mixins' as *;
+
+// The SVG files are white, so use them as a mask and take the colour from currentColor.
+// 150% because the drawings only fill about half of their canvas.
+.icon {
+  display: inline-block;
+  flex: none;
+  width: var(--icon-size, 2.5rem);
+  height: var(--icon-size, 2.5rem);
+  background-color: currentColor;
+  color: var(--c-link);
+  mask: var(--icon) center / 150% no-repeat;
+
+  @include forced-colors {
+    background-color: CanvasText;
+  }
+}

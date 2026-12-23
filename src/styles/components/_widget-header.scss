@@ -1,0 +1,17 @@
+.widget-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+
+  &__heading {
+    font-size: var(--fs-xl);
+    overflow-wrap: anywhere; // unlike break-word, this also lets the flex item shrink
+  }
+
+  &__updated-at {
+    color: var(--c-muted);
+    font-size: var(--fs-sm);
+  }
+}

@@ -8,7 +8,9 @@ const FAKE_KEY = 'test-key-that-must-not-leak'
 type Page = { data: { dt: number }[] }
 
 function readFixture(name: string): Page {
-  return JSON.parse(readFileSync(new URL(`./__fixtures__/${name}`, import.meta.url), 'utf8')) as Page
+  return JSON.parse(
+    readFileSync(new URL(`./__fixtures__/${name}`, import.meta.url), 'utf8'),
+  ) as Page
 }
 
 const current = readFixture('current.json')
@@ -41,8 +43,10 @@ beforeEach(() => {
     const { pathname, searchParams } = toUrl(input)
     const start = searchParams.get('start')
     if (pathname.endsWith('/current')) return Promise.resolve(Response.json(current))
-    if (pathname.endsWith('/timeline/1h')) return Promise.resolve(Response.json(pageFrom(hourly, start, 3600)))
-    if (pathname.endsWith('/timeline/1day')) return Promise.resolve(Response.json(pageFrom(daily, start, 86400)))
+    if (pathname.endsWith('/timeline/1h'))
+      return Promise.resolve(Response.json(pageFrom(hourly, start, 3600)))
+    if (pathname.endsWith('/timeline/1day'))
+      return Promise.resolve(Response.json(pageFrom(daily, start, 86400)))
     return Promise.resolve(new Response(null, { status: 404 }))
   })
 })
@@ -155,7 +159,8 @@ describe('fetchForecast', () => {
     ],
     [
       'UPSTREAM_TIMEOUT',
-      (input: FetchInput) => Promise.reject(new DOMException(`Timed out: ${toUrl(input).href}`, 'TimeoutError')),
+      (input: FetchInput) =>
+        Promise.reject(new DOMException(`Timed out: ${toUrl(input).href}`, 'TimeoutError')),
     ],
   ])('throws %s without leaking the key or URL (case %#)', async (code, respond) => {
     fetchMock.mockImplementation(respond)

@@ -1,0 +1,64 @@
+.hourly-forecast {
+  &__scroll-area {
+    // Contains the absolutely positioned screen reader texts, which would otherwise not scroll along
+    position: relative;
+    display: flex;
+    gap: var(--space-5);
+    overflow-x: auto;
+    padding-bottom: var(--space-3);
+  }
+
+  &__day-heading {
+    // Stays visible while scrolling through the hours of that day
+    position: sticky;
+    left: 0;
+    width: max-content;
+    margin-bottom: var(--space-2);
+    font-size: var(--fs-sm);
+  }
+
+  &__hours {
+    display: flex;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__hour {
+    display: grid;
+    // The condition row takes the remaining height, so the percentages line up
+    grid-template-rows: auto auto auto 1fr auto;
+    justify-items: center;
+    width: 4.75rem;
+    padding: var(--space-3) var(--space-1);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-lg);
+    color: var(--c-muted);
+    font-size: var(--fs-xs);
+    line-height: 1.4;
+    text-align: center;
+
+    &--current {
+      border-color: var(--c-link);
+      background: var(--c-teal-tint);
+    }
+  }
+
+  &__temperature {
+    color: var(--c-text);
+    font-size: var(--fs-lg);
+    font-weight: 700;
+  }
+
+  &__condition {
+    max-width: 100%;
+    hyphens: auto;
+  }
+
+  &__note {
+    margin-top: var(--space-2); // keeps clear of the focus ring around the scroll area
+    color: var(--c-muted);
+    font-size: var(--fs-xs);
+  }
+}

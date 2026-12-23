@@ -1,0 +1,10 @@
+// The page inside the iframe (widget.html). Not part of the widget itself.
+body {
+  margin: 0;
+}
+
+// Room for the widget's shadow and focus rings, which the iframe would otherwise cut off.
+// In rem: the design tokens only exist inside the widget.
+.widget-page {
+  padding: 0.5rem 0.5rem 2rem;
+}

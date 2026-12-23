@@ -1,10 +1,10 @@
-// Shared mixins. This file outputs no CSS, so every component can safely `@use` it.
+// Shared mixins. This file outputs no CSS, so every partial can safely `@use` it.
 @use 'sass:map';
 
 // Widths of the widget itself, not of the screen (in rem, so they scale with the user's text size)
 $breakpoints: (
+  xs: 14rem,
   sm: 30rem,
-  md: 48rem,
 );
 
 /// From this widget width and wider: `@include cq(sm) { … }`
@@ -19,12 +19,6 @@ $breakpoints: (
 @mixin heading-font($weight: 800) {
   font-family: var(--font-heading);
   font-weight: $weight;
-}
-
-/// Uppercase with extra letter spacing (buttons, tabs)
-@mixin caps($spacing: 0.06em) {
-  text-transform: uppercase;
-  letter-spacing: $spacing;
 }
 
 /// Focus ring (WCAG 2.4.7 / 2.4.11)

@@ -1,0 +1,16 @@
+// Entry point for all widget styles. Order: tokens → base → page → components.
+// BEM: the block is the component name in kebab-case, e.g. HourlyForecast → .hourly-forecast.
+@use 'tokens';
+@use 'base';
+@use 'widget-page';
+
+@use 'components/weather-widget';
+@use 'components/widget-header';
+@use 'components/current-weather';
+@use 'components/hourly-forecast';
+@use 'components/daily-forecast';
+@use 'components/loading-skeleton';
+@use 'components/error-message';
+@use 'components/tabs';
+@use 'components/button';
+@use 'components/icon';

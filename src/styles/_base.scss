@@ -1,7 +1,6 @@
-// Global styles of the widget: tokens and base text styles, all scoped to `.weather-widget`.
-// Import this before any component styles: `.weather-widget :where(…)` has the same
+// Base text styles, all scoped to `.weather-widget`.
+// Load this before the component styles (see main.scss): `.weather-widget :where(…)` has the same
 // specificity as a single component class, so the component has to come later to win.
-@use 'tokens';
 @use 'mixins' as *;
 
 .weather-widget {
@@ -45,6 +44,18 @@
 
   :focus-visible {
     @include focus-ring;
+  }
+
+  // Text for screen readers only
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   @media (prefers-reduced-motion: reduce) {
