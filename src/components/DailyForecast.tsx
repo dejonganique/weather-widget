@@ -48,7 +48,7 @@ function DayItem({ day, today }: { day: Day; today: string }) {
       <Icon src={icon} className="daily-forecast__icon" />
       <span className="daily-forecast__condition">{label}</span>
       <span className="daily-forecast__precipitation">
-        <PrecipitationProbability probability={day.precipitationProbability} suffix=" neerslag" />
+        <PrecipitationProbability probability={day.precipitationProbability} />
       </span>
       <span className="daily-forecast__temperatures">
         <span className="visually-hidden">Maximaal </span>

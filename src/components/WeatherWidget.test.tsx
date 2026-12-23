@@ -44,6 +44,13 @@ function renderWidget() {
   )
 }
 
+/** The text without the parts that are hidden from screen readers. */
+function getSpokenText(element: HTMLElement): string {
+  const copy = element.cloneNode(true) as HTMLElement
+  copy.querySelectorAll('[aria-hidden="true"]').forEach((hidden) => hidden.remove())
+  return copy.textContent
+}
+
 async function clickLocationButton() {
   await userEvent.click(screen.getByRole('button', { name: 'Gebruik mijn locatie' }))
 }
@@ -82,9 +89,8 @@ describe('forecast', () => {
 
     const region = await screen.findByRole('region', { name: 'Verwachting per uur' })
     const [current, next] = within(region).getAllByRole('listitem')
-    expect(current.textContent).toContain('Nu')
-    expect(current.textContent).toContain('Kans op neerslag: geen gegevens')
-    expect(next.textContent).toContain('15:00')
+    expect(getSpokenText(current)).toBe('Nu: 21°C, bewolkt, kans op neerslag: geen gegevens')
+    expect(getSpokenText(next)).toBe('15:00: 22°C, bewolkt, kans op neerslag: 50%')
   })
 
   test.each([

@@ -1,8 +1,13 @@
 import type { HourlyForecast as Hour } from '../../shared/contract.ts'
 import { getConditionDisplay } from '../lib/conditions.ts'
 import { getUpcomingHours, groupHoursByDate } from '../lib/forecast.ts'
-import { formatDayLabel, formatTemperature, formatTime, toDateKey } from '../lib/format.ts'
-import { PrecipitationProbability } from './PrecipitationProbability.tsx'
+import {
+  formatDayLabel,
+  formatProbability,
+  formatTemperature,
+  formatTime,
+  toDateKey,
+} from '../lib/format.ts'
 import { Icon } from './ui/Icon.tsx'
 
 type HourlyForecastProps = {
@@ -47,16 +52,27 @@ export function HourlyForecast({ forecast, timezone, now }: HourlyForecastProps)
 function HourItem({ hour, timezone, now }: { hour: Hour; timezone: string; now: number }) {
   const { label, icon } = getConditionDisplay(hour)
   const isCurrent = Date.parse(hour.time) <= now
+  const time = isCurrent ? 'Nu' : formatTime(hour.time, timezone)
+  const temperature = formatTemperature(hour.temperature)
+  const precipitation = formatProbability(hour.precipitationProbability)
 
   return (
     <li className={`hourly-forecast__hour ${isCurrent ? 'hourly-forecast__hour--current' : ''}`}>
-      <time dateTime={hour.time}>{isCurrent ? 'Nu' : formatTime(hour.time, timezone)}</time>
-      <Icon src={icon} />
-      <span className="hourly-forecast__temperature">{formatTemperature(hour.temperature)}</span>
-      <span className="hourly-forecast__condition">{label}</span>
-      <span>
-        <PrecipitationProbability probability={hour.precipitationProbability} />
+      {/* One sentence for screen readers, instead of a separate stop for every value */}
+      <span className="hourly-forecast__spoken">
+        {`${time}: ${temperature}, ${label.toLowerCase()}, kans op neerslag: ${precipitation.accessibleText}`}
       </span>
+      <time aria-hidden="true" dateTime={hour.time}>
+        {time}
+      </time>
+      <Icon src={icon} />
+      <span aria-hidden="true" className="hourly-forecast__temperature">
+        {temperature}
+      </span>
+      <span aria-hidden="true" className="hourly-forecast__condition">
+        {label}
+      </span>
+      <span aria-hidden="true">{precipitation.text}</span>
     </li>
   )
 }
