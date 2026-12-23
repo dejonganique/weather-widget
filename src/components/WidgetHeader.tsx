@@ -6,6 +6,8 @@ import { Button } from './ui/Button.tsx'
 type WidgetHeaderProps = {
   /** E.g. "in Nieuwegein" */
   place: string
+  /** Nearest known place, so users can check that their location is right */
+  nearbyPlace: string | undefined
   /** Undefined while loading or after an error */
   forecast: Forecast | undefined
   headingId: string
@@ -15,6 +17,7 @@ type WidgetHeaderProps = {
 
 export function WidgetHeader({
   place,
+  nearbyPlace,
   forecast,
   headingId,
   headingRef,
@@ -26,6 +29,9 @@ export function WidgetHeader({
         <h2 id={headingId} ref={headingRef} tabIndex={-1} className="widget-header__heading">
           Weer {place}
         </h2>
+        {nearbyPlace && (
+          <p className="widget-header__nearby-place">In de buurt van {nearbyPlace}</p>
+        )}
         {forecast && (
           <p className="widget-header__updated-at">
             Bijgewerkt: {formatDate(forecast.fetchedAt, forecast.timezone)},{' '}

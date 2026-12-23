@@ -2,10 +2,16 @@ import { useState } from 'react'
 import { DEFAULT_LOCATION } from '../../shared/config.ts'
 import type { Location } from '../../shared/contract.ts'
 
+/** GeolocationPositionError.PERMISSION_DENIED */
+const PERMISSION_DENIED = 1
+
 type GeolocationState = {
   location: Location
-  /** `error`: no location found; `no-forecast`: found, but without weather for it */
-  status: 'idle' | 'locating' | 'success' | 'error' | 'no-forecast'
+  /**
+   * `denied`: blocked by the user or the browser; `error`: not found or timed out;
+   * `no-forecast`: found, but without weather for it
+   */
+  status: 'idle' | 'locating' | 'success' | 'denied' | 'error' | 'no-forecast'
 }
 
 /** Starts at the default location; only asks for permission when `requestLocation` is called. */
@@ -23,8 +29,12 @@ export function useGeolocation() {
           location: { lat: round(coords.latitude), lon: round(coords.longitude) },
           status: 'success',
         }),
-      // Denied, unavailable or timed out: keep showing the current location
-      () => setState((current) => ({ ...current, status: 'error' })),
+      // Keep showing the current location
+      ({ code }) =>
+        setState((current) => ({
+          ...current,
+          status: code === PERMISSION_DENIED ? 'denied' : 'error',
+        })),
       { timeout: 10_000, maximumAge: 10 * 60 * 1000 },
     )
   }

@@ -10,6 +10,10 @@
     overflow-wrap: anywhere; // unlike break-word, this also lets the flex item shrink
   }
 
+  &__nearby-place {
+    font-weight: 700;
+  }
+
   &__updated-at {
     color: var(--c-muted);
     font-size: var(--fs-sm);

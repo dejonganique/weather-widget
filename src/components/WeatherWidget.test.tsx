@@ -27,9 +27,10 @@ function allowLocation() {
   )
 }
 
-function denyLocation() {
+/** Code 1 is denied, 2 unavailable and 3 timed out */
+function failLocation(code: number) {
   getCurrentPosition.mockImplementation((_, onError) =>
-    onError?.({ code: 1 } as GeolocationPositionError),
+    onError?.({ code } as GeolocationPositionError),
   )
 }
 
@@ -125,16 +126,35 @@ describe('location', () => {
     expect(fetchMock.mock.lastCall?.[0]).toBe('/api/forecast?lat=53.22&lon=6.57')
   })
 
-  test('keeps showing Nieuwegein when the location is denied', async () => {
-    denyLocation()
+  test('shows the nearest place, so users can check their location', async () => {
+    allowLocation()
+    const location = { ...forecast.location, name: 'Groningen' }
+    fetchMock.mockImplementation(() => Promise.resolve(Response.json({ ...forecast, location })))
+    renderWidget()
+    await screen.findByRole('tablist')
+    // The default location does not need it: its name is in the heading
+    expect(screen.queryByText(/In de buurt van/)).toBeNull()
+
+    await clickLocationButton()
+
+    expect(await screen.findByText('In de buurt van Groningen')).toBeDefined()
+    expect(
+      screen.getByText('Je ziet nu het weer op jouw locatie, in de buurt van Groningen.'),
+    ).toBeDefined()
+  })
+
+  test.each([
+    [1, 'Je browser geeft je locatie niet door. Sta locatie toe in je instellingen.'],
+    [2, 'Je locatie is niet gevonden. Probeer het opnieuw.'],
+    [3, 'Je locatie is niet gevonden. Probeer het opnieuw.'],
+  ])('keeps showing Nieuwegein and says why after error code %i', async (code, reason) => {
+    failLocation(code)
     renderWidget()
     await screen.findByRole('tablist')
 
     await clickLocationButton()
 
-    expect(
-      await screen.findByText('Je locatie is niet beschikbaar. Je ziet het weer in Nieuwegein.'),
-    ).toBeDefined()
+    expect(await screen.findByText(`${reason} Je ziet het weer in Nieuwegein.`)).toBeDefined()
     expect(screen.getByRole('tablist')).toBeDefined()
   })
 
@@ -183,14 +203,16 @@ describe('errors', () => {
   })
 
   test('does not claim to show weather when there is none', async () => {
-    denyLocation()
+    failLocation(2)
     fetchMock.mockImplementation(() => Promise.resolve(apiError('UPSTREAM_ERROR')))
     renderWidget()
     await screen.findByRole('alert')
 
     await clickLocationButton()
 
-    expect(await screen.findByText('Je locatie is niet beschikbaar.')).toBeDefined()
+    expect(
+      await screen.findByText('Je locatie is niet gevonden. Probeer het opnieuw.'),
+    ).toBeDefined()
     expect(screen.queryByText(/Je ziet/)).toBeNull()
   })
 })

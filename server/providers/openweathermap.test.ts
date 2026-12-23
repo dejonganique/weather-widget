@@ -42,6 +42,9 @@ beforeEach(() => {
   fetchMock.mockImplementation((input) => {
     const { pathname, searchParams } = toUrl(input)
     const start = searchParams.get('start')
+    if (pathname === '/geo/1.0/reverse') {
+      return Promise.resolve(Response.json([{ name: 'Brussels', local_names: { nl: 'Brussel' } }]))
+    }
     if (pathname.endsWith('/current')) return Promise.resolve(Response.json(current))
     if (pathname.endsWith('/timeline/1h'))
       return Promise.resolve(Response.json(pageFrom(hourly, start, 3600)))
@@ -60,7 +63,7 @@ describe('fetchForecast', () => {
   test('maps the fixtures to the contract', async () => {
     const forecast = await fetchForecast(52.0567, 5.111)
 
-    expect(forecast.location).toEqual({ lat: 52.0567, lon: 5.111 })
+    expect(forecast.location).toEqual({ name: 'Brussel', lat: 52.0567, lon: 5.111 })
     expect(forecast.timezone).toBe('Europe/Amsterdam')
     expect(forecast.current).toEqual({
       time: '2026-12-22T21:06:18.000Z',
@@ -126,11 +129,26 @@ describe('fetchForecast', () => {
   test('only requests https URLs on the OpenWeatherMap host', async () => {
     await fetchForecast(52.0567, 5.111)
 
-    // 1 current + 3 hourly pages of 20 + 2 daily pages of 10
-    expect(requestedUrls()).toHaveLength(6)
+    // 1 current + 3 hourly pages of 20 + 2 daily pages of 10 + 1 place name
+    expect(requestedUrls()).toHaveLength(7)
     for (const url of requestedUrls()) {
       expect(url.origin).toBe('https://api.openweathermap.org')
     }
+  })
+
+  test.each([
+    ['there is no place nearby', () => Promise.resolve(Response.json([]))],
+    ['the lookup fails', () => Promise.resolve(new Response(null, { status: 500 }))],
+  ])('still returns the forecast when %s', async (_, respondToLookup) => {
+    const respond = fetchMock.getMockImplementation()!
+    fetchMock.mockImplementation((input, init) =>
+      toUrl(input).pathname === '/geo/1.0/reverse' ? respondToLookup() : respond(input, init),
+    )
+
+    const forecast = await fetchForecast(52.0567, 5.111)
+
+    expect(forecast.location.name).toBeUndefined()
+    expect(forecast.hourly).toHaveLength(48)
   })
 
   test('stops when a page does not advance', async () => {

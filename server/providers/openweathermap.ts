@@ -6,8 +6,10 @@ import type {
 } from '../../shared/contract.js'
 import { mapCondition } from './openweathermap-conditions.js'
 
-const BASE_URL = 'https://api.openweathermap.org/data/4.0/onecall/'
+const BASE_URL = 'https://api.openweathermap.org/'
 const TIMEOUT_MS = 8_000
+/** Shorter, because the forecast waits for the place name */
+const PLACE_TIMEOUT_MS = 3_000
 const HOUR_SECONDS = 3_600
 const DAY_SECONDS = 86_400
 const HOURLY_COUNT = 48
@@ -53,15 +55,18 @@ type OwmDay = {
 /** `next` and `prev` are left out on purpose: they use http:// and contain the key. */
 type OwmPage<T> = { timezone: string; data: T[] }
 
+type OwmPlace = { name: string; local_names?: { nl?: string } }
+
 export async function fetchForecast(lat: number, lon: number): Promise<Forecast> {
-  const [current, hourly, daily] = await Promise.all([
+  const [current, hourly, daily, name] = await Promise.all([
     fetchPage<OwmCurrent>('current', lat, lon),
     fetchTimeline<OwmHour>('timeline/1h', lat, lon, HOUR_SECONDS, HOURLY_COUNT),
     fetchTimeline<OwmDay>('timeline/1day', lat, lon, DAY_SECONDS, DAILY_COUNT),
+    fetchPlaceName(lat, lon),
   ])
 
   return {
-    location: { lat, lon },
+    location: { name, lat, lon },
     timezone: current.timezone,
     current: mapCurrent(current.data[0]),
     hourly: hourly.map(mapHour),
@@ -106,27 +111,53 @@ async function fetchPage<T>(
   lon: number,
   start?: number,
 ): Promise<OwmPage<T>> {
+  const page = await fetchJson<OwmPage<T>>(`data/4.0/onecall/${path}`, {
+    lat,
+    lon,
+    units: 'metric',
+    lang: 'nl',
+    ...(start !== undefined && { start }),
+  })
+  if (!Array.isArray(page.data) || page.data.length === 0) {
+    throw new ProviderError('UPSTREAM_ERROR', 'OpenWeatherMap returned no data')
+  }
+  return page
+}
+
+/** The nearest place, in Dutch if possible. Undefined at sea, or when the lookup fails. */
+async function fetchPlaceName(lat: number, lon: number): Promise<string | undefined> {
+  try {
+    const params = { lat, lon, limit: 1 }
+    const [place] = await fetchJson<OwmPlace[]>('geo/1.0/reverse', params, PLACE_TIMEOUT_MS)
+    return place?.local_names?.nl ?? place?.name
+  } catch {
+    // The name is only an extra: never let it stop the forecast
+    return undefined
+  }
+}
+
+async function fetchJson<T>(
+  path: string,
+  params: Record<string, string | number>,
+  timeoutMs = TIMEOUT_MS,
+): Promise<T> {
   const key = process.env.OWM_API_KEY
   if (!key) throw new ProviderError('UPSTREAM_AUTH', 'OWM_API_KEY is not configured')
 
   const url = new URL(path, BASE_URL)
-  url.searchParams.set('lat', String(lat))
-  url.searchParams.set('lon', String(lon))
-  url.searchParams.set('units', 'metric')
-  url.searchParams.set('lang', 'nl')
-  if (start !== undefined) url.searchParams.set('start', String(start))
+  for (const [name, value] of Object.entries(params)) url.searchParams.set(name, String(value))
   url.searchParams.set('appid', key)
 
   let status: number
-  let page: OwmPage<T> | undefined
+  let body: T | undefined
   try {
     // A redirect could send the key to another host or over http, so refuse it
     const response = await fetch(url, {
-      signal: AbortSignal.timeout(TIMEOUT_MS),
+      signal: AbortSignal.timeout(timeoutMs),
       redirect: 'error',
     })
     status = response.status
-    if (response.ok) page = (await response.json()) as OwmPage<T>
+    if (response.ok) body = (await response.json()) as T
   } catch (error) {
     if (error instanceof Error && error.name === 'TimeoutError') {
       throw new ProviderError('UPSTREAM_TIMEOUT', 'OpenWeatherMap did not respond in time')
@@ -140,13 +171,10 @@ async function fetchPage<T>(
   if (status === 429) {
     throw new ProviderError('RATE_LIMITED', 'OpenWeatherMap rate limit reached')
   }
-  if (!page) {
+  if (!body) {
     throw new ProviderError('UPSTREAM_ERROR', `OpenWeatherMap responded with status ${status}`)
   }
-  if (!Array.isArray(page.data) || page.data.length === 0) {
-    throw new ProviderError('UPSTREAM_ERROR', 'OpenWeatherMap returned no data')
-  }
-  return page
+  return body
 }
 
 function mapCurrent(item: OwmCurrent): CurrentWeather {

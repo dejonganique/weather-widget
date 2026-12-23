@@ -12,7 +12,8 @@ import { WidgetHeader } from './WidgetHeader.tsx'
 
 /** Reasons why the user does not see the weather for their own location */
 const LOCATION_ERRORS: Record<string, string> = {
-  error: 'Je locatie is niet beschikbaar.',
+  denied: 'Je browser geeft je locatie niet door. Sta locatie toe in je instellingen.',
+  error: 'Je locatie is niet gevonden. Probeer het opnieuw.',
   'no-forecast': 'Het weer op jouw locatie is niet beschikbaar.',
 }
 
@@ -23,6 +24,8 @@ export function WeatherWidget({ theme = 'system' }: { theme?: Theme }) {
   const headingId = useId()
   const headingRef = useRef<HTMLHeadingElement>(null)
   const place = describePlace(location)
+  // The default location already has its name in the heading
+  const nearbyPlace = location.name ? undefined : forecast?.location.name
   const locationError = LOCATION_ERRORS[status]
 
   // Without this, a failed request for the user's location would leave no way back
@@ -33,7 +36,9 @@ export function WeatherWidget({ theme = 'system' }: { theme?: Theme }) {
     if (locationError) {
       return forecast ? `${locationError} Je ziet het weer ${place}.` : locationError
     }
-    if (forecast) return `Je ziet nu het weer ${place}.`
+    if (forecast) {
+      return `Je ziet nu het weer ${place}${nearbyPlace ? `, in de buurt van ${nearbyPlace}` : ''}.`
+    }
     // A failed request is announced by the alert in ErrorMessage
     return error ? '' : `Het weer ${place} wordt geladen…`
   }
@@ -48,6 +53,7 @@ export function WeatherWidget({ theme = 'system' }: { theme?: Theme }) {
     <section className="weather-widget" data-theme={theme} aria-labelledby={headingId}>
       <WidgetHeader
         place={place}
+        nearbyPlace={nearbyPlace}
         forecast={forecast}
         headingId={headingId}
         headingRef={headingRef}
