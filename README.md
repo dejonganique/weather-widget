@@ -9,6 +9,7 @@ An embeddable weather widget with the current weather and a forecast per hour, f
 ## Getting started
 
 You need Node 24 (or 22.13+), [pnpm](https://pnpm.io) and an OpenWeatherMap key with access to [One Call API 4.0](https://openweathermap.org/api/one-call-4) and the [Geocoding API](https://openweathermap.org/api/geocoding-api).
+
 ```bash
 pnpm install
 cp .env.sample .env   # then fill in OWM_API_KEY
