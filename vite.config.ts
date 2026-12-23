@@ -16,7 +16,7 @@ export default defineConfig({
     },
   },
   test: {
-    // The server build also compiles the test files; only run the sources
-    exclude: [...configDefaults.exclude, 'dist-server/**'],
+    // The server build also compiles the test files; only run the sources. Playwright runs e2e/
+    exclude: [...configDefaults.exclude, 'dist-server/**', 'e2e/**'],
   },
 })
